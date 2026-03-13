@@ -10,7 +10,7 @@ involved in verifying data after deserialization.
 ## Good to know
 
 The library operates at two key moments in the application lifecycle:
-1. AOT Compilation > Scanning of annotated controller + DTOs, and automatic generation of JSON schemas + validation beans
+1. AOT Compilation > Scanning of annotated DTOs (`@JsonValidation`), and automatic generation of JSON schemas + validation beans
 2. Runtime > Interception of incoming requests and validation via the appropriate schema before deserialization
 
 JSON data validation is based on [networknt/json-schema-validator](https://github.com/networknt/json-schema-validator).
@@ -38,26 +38,25 @@ Beans and schemas are generated during the AOT (Ahead-Of-Time) phase.
 <dependency>
     <groupId>io.github.ugoevola</groupId>
     <artifactId>json-auto-validation</artifactId>
-    <version>1.2.0</version>
+    <version>1.3.1</version>
 </dependency>
 ```
 
 ```kts
-implementation("io.github.ugoevola:json-auto-validation:1.2.0")
+implementation("io.github.ugoevola:json-auto-validation:1.3.1")
 ```
 
 ## How does it work?
 
 1. You declare your DTOs using the `@JsonValidation` annotations and your endpoints to be validated with `@Validate`.
-2. AOT compilation phase → the library scans the annotated DTOs and automatically generates the corresponding JSON schemas.
-3. AOT compilation phase → The library then identifies the controllers to be validated and generates Spring components associated with each DTO referenced in the relevant endpoints.
-4. Runtime → During execution, incoming requests are intercepted before accessing the controller by `JsonSchemaValidationInterceptor`, which:
-    - Identifies the validator corresponding to the expected schema
-    - Validates data of the request
-    - Prevents deserialization in case of invalid data
+2. AOT compilation phase → the library scans all DTOs annotated with `@JsonValidation` and automatically generates the corresponding JSON schemas and Spring validator beans.
+3. Runtime → During execution, incoming requests are intercepted before accessing the controller by `JsonSchemaValidationInterceptor`, which:
+   - Identifies the validator corresponding to the expected schema
+   - Validates data of the request
+   - Prevents deserialization in case of invalid data
 
 ## Example
-  Let's take an example. Consider an end point on our API as it is:
+Let's take an example. Consider an end point on our API as it is:
 
   ```kotlin
   @RestController
