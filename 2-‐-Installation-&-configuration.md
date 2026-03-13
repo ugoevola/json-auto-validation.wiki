@@ -7,13 +7,13 @@
 <dependency>
     <groupId>io.github.ugoevola</groupId>
     <artifactId>json-auto-validation</artifactId>
-    <version>1.2.0</version>
+    <version>1.3.1</version>
 </dependency>
 ```
 
 ### Gradle
 ```kts
-implementation("io.github.ugoevola:json-auto-validation:1.2.0")
+implementation("io.github.ugoevola:json-auto-validation:1.3.1")
 ```
 
 ## Configuration
@@ -44,7 +44,6 @@ thus avoiding having to search the entire application.
 You can change this behavior in your application properties as follows:
 ```properties
 json-validation.dto-package-name=com.exemple.utils.dto
-json-validation.controllers-package-name=com.exemple.web
 ```
 #### Application web stack
 
